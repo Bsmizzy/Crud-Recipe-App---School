@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title or "Recipes" }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+    form, table { width: 100%; max-width: 800px; }
+    label { display:block; margin: .5rem 0 .25rem; }
+    input[type="text"], input[type="number"] { width:100%; padding:.5rem; }
+    .row { display:flex; gap:1rem; align-items:center; }
+    .btn { padding:.5rem .75rem; border:1px solid #999; background:#f7f7f7; cursor:pointer; }
+    .btn-danger { background:#ffecec; border-color:#e99; }
+    .flash { background:#f0f7ff; border:1px solid #9ad; padding:.5rem .75rem; margin:.5rem 0; }
+    .muted { color:#666; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ title or "Recipes" }}</h1>
+    <div class="muted">A tiny Flask + SQLite CRUD</div>
+  </header>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}
+        <div class="flash">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

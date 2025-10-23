@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Recipes</h2>
+<table border="1" cellspacing="0" cellpadding="8">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Minutes</th><th>Vegan?</th><th>Created</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in recipes %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.name }}</td>
+      <td>{{ r.minutes }}</td>
+      <td>{{ "Yes" if r.is_vegan else "No" }}</td>
+      <td>{{ r.created_at.strftime("%Y-%m-%d %H:%M") if r.created_at else "" }}</td>
+      <td class="row">
+        <a class="btn" href="{{ url_for('update', id=r.id) }}">Edit</a>
+        <form method="POST" action="{{ url_for('delete', id=r.id) }}" onsubmit="return confirm('Delete this recipe?');">
+          <button class="btn btn-danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No recipes yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 style="margin-top:2rem;">Create New Recipe</h2>
+<form method="POST" action="{{ url_for('index') }}">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required />
+
+  <label for="minutes">Minutes</label>
+  <input id="minutes" name="minutes" type="number" min="0" value="0" required />
+
+  <label>
+    <input type="checkbox" name="is_vegan" /> Vegan
+  </label>
+
+  <div style="margin-top:1rem;">
+    <button class="btn" type="submit">Create</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Recipe #{{ r.id }}</h2>
+<form method="POST" action="{{ url_for('update', id=r.id) }}">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" value="{{ r.name }}" required />
+
+  <label for="minutes">Minutes</label>
+  <input id="minutes" name="minutes" type="number" min="0" value="{{ r.minutes }}" required />
+
+  <label>
+    <input type="checkbox" name="is_vegan" {% if r.is_vegan %}checked{% endif %} />
+    Vegan
+  </label>
+
+  <div style="margin-top:1rem;" class="row">
+    <button class="btn" type="submit">Save</button>
+    <a class="btn" href="{{ url_for('index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
